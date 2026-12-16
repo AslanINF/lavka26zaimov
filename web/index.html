@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Училищна лавка - вкусни закуски, сандвичи и напитки.">
+
+    <meta name="author" content="Училищна лавка">
+
+    <title>Училищна лавка</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Горна част -->
+    <header>
+
+        <div class="logo">🎒 Училищна лавка</div>
+
+        <nav aria-label="Основна навигация">
+            <a href="#home">Начало</a>
+            <a href="#menu">Меню</a>
+            <a href="#about">За нас</a>
+            <a href="#contact">Контакти</a>
+        </nav>
+
+        <button type="button" class="cart-button" onclick="toggleCart()">
+            🛒 Количка (<span id="cart-count">0</span>)
+        </button>
+
+    </header>
+
+    <!-- Начална страница -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <h1>Добре дошли в училищната лавка!</h1>
+
+                <p>
+                    Вкусни закуски и свежи напитки
+                    за всеки учебен ден.
+                </p>
+
+                <a href="#menu" class="main-btn">
+                    Разгледай менюто
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Меню -->
+        <section class="menu" id="menu">
+
+            <h2>Нашето меню</h2>
+
+            <p>
+                Избери нещо вкусно за голямото междучасие!
+            </p>
+
+            <!-- Търсачка -->
+            <input
+                type="text"
+                id="search"
+                placeholder="🔍 Търси продукт..."
+                aria-label="Търси продукт"
+            >
+
+            <!-- Категории -->
+            <div class="categories">
+
+                <button type="button" class="active" data-category="Всички">
+                    Всички
+                </button>
+
+                <button type="button" data-category="Закуски">
+                    Закуски
+                </button>
+
+                <button type="button" data-category="Сандвичи">
+                    Сандвичи
+                </button>
+
+                <button type="button" data-category="Напитки">
+                    Напитки
+                </button>
+
+                <button type="button" data-category="Десерти">
+                    Десерти
+                </button>
+
+            </div>
+
+            <!-- Продукти -->
+            <div class="products" id="product-list"></div>
+
+        </section>
+
+        <!-- За нас -->
+        <section class="about" id="about">
+
+            <h2>За училищната лавка</h2>
+
+            <p>
+                Нашата училищна лавка предлага разнообразие
+                от вкусни закуски, сандвичи, напитки и десерти.
+
+                Тук учениците могат да намерят нещо вкусно
+                за всяко междучасие!
+            </p>
+
+        </section>
+
+        <!-- Контакти -->
+        <section class="contact" id="contact">
+
+            <h2>Работно време</h2>
+
+            <p>📅 Понеделник – Петък</p>
+
+            <p>🕗 08:00 – 16:00 ч.</p>
+
+            <p>Очакваме ви!</p>
+
+        </section>
+
+    </main>
+
+    <!-- Фон на количката -->
+    <div
+        class="overlay"
+        id="overlay"
+        onclick="toggleCart()">
+    </div>
+
+    <!-- Количка -->
+    <div
+        class="cart"
+        id="cart"
+        role="dialog"
+        aria-label="Моята количка"
+        aria-modal="true">
+
+        <div class="cart-header">
+
+            <h2>🛒 Моята количка</h2>
+
+            <button type="button" onclick="toggleCart()" aria-label="Затвори количката">
+                ✖
+            </button>
+
+        </div>
+
+        <!-- Продукти в количката -->
+        <div id="cart-items"></div>
+
+        <!-- Обща сума -->
+        <h3>
+            Общо:
+            <span id="total">0.00</span> €
+        </h3>
+
+        <!-- Поръчка -->
+        <button
+            type="button"
+            class="order-btn"
+            onclick="checkout()">
+
+            Потвърди поръчката
+
+        </button>
+
+    </div>
+
+    <!-- Долен колонтитул -->
+    <footer>
+
+        <p>© 2026 Училищна лавка</p>
+
+        <p>
+            Вкусно междучасие всеки ден!
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
