@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Администрация - Училищна лавка</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>🎒 Училищна лавка</h2>
+        <p class="admin-label">АДМИНИСТРАЦИЯ</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">📊 Табло</button>
+            <button class="nav-btn" data-page="products">🥪 Продукти</button>
+            <button class="nav-btn" data-page="categories">📁 Категории</button>
+            <button class="nav-btn" data-page="orders">🛒 Поръчки</button>
+        </nav>
+
+        <a href="../index.html" class="back-link">← Към магазина</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Административно табло</h1>
+                <p>Управление на училищната лавка</p>
+            </div>
+            <span class="admin-badge">Администратор</span>
+        </header>
+
+        <!-- Табло -->
+        <section id="dashboard" class="page active">
+            <div class="stats">
+                <div class="stat-card">
+                    <span>🥪</span>
+                    <h2 id="stat-products">0</h2>
+                    <p>Продукти</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>📁</span>
+                    <h2 id="stat-categories">0</h2>
+                    <p>Категории</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>🛒</span>
+                    <h2 id="stat-orders">0</h2>
+                    <p>Поръчки</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>💰</span>
+                    <h2 id="stat-revenue">0.00 €</h2>
+                    <p>Обща стойност на поръчките</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Последни поръчки</h2>
+                <div id="recent-orders"></div>
+            </div>
+        </section>
+
+        <!-- Продукти -->
+        <section id="products" class="page">
+            <div class="panel">
+                <div class="section-heading">
+                    <h2>Управление на продукти</h2>
+                    <button class="primary-btn" id="add-product-btn">
+                        + Добави продукт
+                    </button>
+                </div>
+
+                <div id="product-form-container" class="form-container hidden">
+                    <h3 id="form-title">Нов продукт</h3>
+
+                    <form id="product-form">
+                        <input type="hidden" id="product-id">
+
+                        <label for="product-name">Име на продукта</label>
+                        <input id="product-name" required maxlength="80">
+
+                        <label for="product-category">Категория</label>
+                        <select id="product-category" required></select>
+
+                        <label for="product-price">Цена (€)</label>
+                        <input type="number" id="product-price"
+                               min="0.01" max="10000" step="0.01" required>
+
+                        <label for="product-emoji">Емоджи</label>
+                        <input id="product-emoji" maxlength="10" value="🥪">
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">Запази</button>
+                            <button type="button" class="secondary-btn" id="cancel-product">
+                                Отказ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Продукт</th>
+                                <th>Категория</th>
+                                <th>Цена</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Категории -->
+        <section id="categories" class="page">
+            <div class="panel">
+                <h2>Управление на категории</h2>
+
+                <form id="category-form" class="category-form">
+                    <input id="category-name"
+                           placeholder="Нова категория"
+                           maxlength="40"
+                           required>
+                    <button class="primary-btn" type="submit">Добави</button>
+                </form>
+
+                <div id="categories-list"></div>
+            </div>
+        </section>
+
+        <!-- Поръчки -->
+        <section id="orders" class="page">
+            <div class="panel">
+                <h2>Управление на поръчки</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Номер</th>
+                                <th>Дата</th>
+                                <th>Продукти</th>
+                                <th>Общо</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
